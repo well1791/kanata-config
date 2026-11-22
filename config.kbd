@@ -3,8 +3,13 @@
   concurrent-tap-hold yes
   ;; sequence-input-mode visible-backspaced
 
-  ;; linux-dev /dev/input/by-id/usb-Kinesis_Kinesis_Adv360_360555127546-if01-event-kbd
-  ;; linux-dev /dev/input/event4
+  ;; Only grab the laptop's built-in devices (see `kanata -l` for names).
+  ;; Anything plugged in later (external keyboards) passes through untouched.
+  linux-dev-names-include (
+    "AT Translated Set 2 keyboard"              ;; internal typing keyboard
+    "ITE Tech. Inc. ITE Device(8296) Keyboard"  ;; internal fn-row/hotkeys
+    "Ideapad extra buttons"                     ;; internal ideapad hotkeys
+  )
 
   danger-enable-cmd yes
   rapid-event-delay 5     ;; Changed from 0 to 5 to help with laptop debounce
