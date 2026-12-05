@@ -162,7 +162,7 @@ mods = [ "", k("Alt","1-shot"),"Tab", k("Sup","1-shot"), tr("t"), tr("y"),
 
 AL, PL, NR, NL, NU, FFl, ME, GO, CH, MO = ("Alpha (base)","Plain (gaming)",
     "Nav R (hold a)","Nav L (hold ;)","Nums (1-shot)","FF (1-shot)",
-    "Media (1-shot)","Go (1-shot)","Chars (1-shot)","Mods (unreachable)")
+    "Media (1-shot)","Go (1-shot)","Chars (1-shot)","Mods (1-shot)")
 
 TB = ["top", "bottom"]     # band-only preference
 MTB = ["mid", "top", "bottom"]
@@ -199,6 +199,8 @@ combo_defs = [
     ([M,SEMI], one("Alt"), [AL], MTB),
     ([V,D,S], one("Meh"), [AL], MTB),
     ([M,K,L], one("Meh"), [AL], MTB),
+    ([V,C,S], one("MODS"), [AL], MTB),
+    ([M,COMMA,L], one("MODS"), [AL], MTB),
 
     # ==================== NAV ====================
     ([J,K,L], "SPC", [NR], MTB),

@@ -1,4 +1,4 @@
-<svg width="750" height="2751" viewBox="0 0 750 2751" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="750" height="2785" viewBox="0 0 750 2785" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <style>/* inherit to force styles through use tags */
 svg path {
     fill: inherit;
@@ -126,7 +126,7 @@ path.combo {
 </style>
 <g transform="translate(30, 0)" class="layer-Alpha (base)">
 <text x="0" y="28" class="label" id="Alpha-base">Alpha (base):</text>
-<g transform="translate(0, 134)">
+<g transform="translate(0, 167)">
 <g transform="translate(90, 28)" class="key keypos-0">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
 <text x="0" y="0" class="key tap">q</text>
@@ -456,9 +456,25 @@ path.combo {
 <text x="582" y="-63" class="combo tap">Meh</text>
 <text x="582" y="-50" class="combo hold">1-shot</text>
 </g>
+<g class="combo combopos-29">
+<path d="M210,-96 h54 a6.0,6.0 0 0 1 6.0,6.0 v212" class="combo"/>
+<path d="M210,-96 l0,218" class="combo"/>
+<path d="M210,-96 h-54 a6.0,6.0 0 0 0 -6.0,6.0 v156" class="combo"/>
+<rect rx="6" ry="6" x="190" y="-111" width="40" height="30" class="combo"/>
+<text x="210" y="-96" class="combo tap">MODS</text>
+<text x="210" y="-83" class="combo hold">1-shot</text>
+</g>
+<g class="combo combopos-30">
+<path d="M498,-63 h-12 a6.0,6.0 0 0 0 -6.0,6.0 v178" class="combo"/>
+<path d="M498,-63 h36 a6.0,6.0 0 0 1 6.0,6.0 v178" class="combo"/>
+<path d="M498,-63 h96 a6.0,6.0 0 0 1 6.0,6.0 v122" class="combo"/>
+<rect rx="6" ry="6" x="478" y="-78" width="40" height="30" class="combo"/>
+<text x="498" y="-63" class="combo tap">MODS</text>
+<text x="498" y="-50" class="combo hold">1-shot</text>
 </g>
 </g>
-<g transform="translate(30, 302)" class="layer-Plain (gaming)">
+</g>
+<g transform="translate(30, 335)" class="layer-Plain (gaming)">
 <text x="0" y="28" class="label" id="Plain-gaming">Plain (gaming):</text>
 <g transform="translate(0, 56)">
 <g transform="translate(90, 28)" class="key trans keypos-0">
@@ -596,7 +612,7 @@ path.combo {
 </g>
 </g>
 </g>
-<g transform="translate(30, 526)" class="layer-Nav R (hold a)">
+<g transform="translate(30, 559)" class="layer-Nav R (hold a)">
 <text x="0" y="28" class="label" id="Nav-R-hold-a">Nav R (hold a):</text>
 <g transform="translate(0, 122)">
 <g transform="translate(90, 28)" class="key keypos-0">
@@ -764,7 +780,7 @@ path.combo {
 </g>
 </g>
 </g>
-<g transform="translate(30, 816)" class="layer-Nav L (hold ;)">
+<g transform="translate(30, 850)" class="layer-Nav L (hold ;)">
 <text x="0" y="28" class="label" id="Nav-L-hold-">Nav L (hold ;):</text>
 <g transform="translate(0, 122)">
 <g transform="translate(90, 28)" class="key keypos-0">
@@ -932,7 +948,7 @@ path.combo {
 </g>
 </g>
 </g>
-<g transform="translate(30, 1106)" class="layer-Nums (1-shot)">
+<g transform="translate(30, 1140)" class="layer-Nums (1-shot)">
 <text x="0" y="28" class="label" id="Nums-1-shot">Nums (1-shot):</text>
 <g transform="translate(0, 268)">
 <g transform="translate(90, 28)" class="key keypos-0">
@@ -1376,7 +1392,7 @@ path.combo {
 </g>
 </g>
 </g>
-<g transform="translate(30, 1542)" class="layer-FF (1-shot)">
+<g transform="translate(30, 1576)" class="layer-FF (1-shot)">
 <text x="0" y="28" class="label" id="FF-1-shot">FF (1-shot):</text>
 <g transform="translate(0, 56)">
 <g transform="translate(90, 28)" class="key keypos-0">
@@ -1532,7 +1548,7 @@ path.combo {
 </g>
 </g>
 </g>
-<g transform="translate(30, 1766)" class="layer-Media (1-shot)">
+<g transform="translate(30, 1800)" class="layer-Media (1-shot)">
 <text x="0" y="28" class="label" id="Media-1-shot">Media (1-shot):</text>
 <g transform="translate(0, 56)">
 <g transform="translate(90, 28)" class="key keypos-0">
@@ -1678,7 +1694,7 @@ path.combo {
 </g>
 </g>
 </g>
-<g transform="translate(30, 1990)" class="layer-Go (1-shot)">
+<g transform="translate(30, 2024)" class="layer-Go (1-shot)">
 <text x="0" y="28" class="label" id="Go-1-shot">Go (1-shot):</text>
 <g transform="translate(0, 56)">
 <g transform="translate(90, 28)" class="key keypos-0">
@@ -1804,7 +1820,7 @@ path.combo {
 </g>
 </g>
 </g>
-<g transform="translate(30, 2214)" class="layer-Chars (1-shot)">
+<g transform="translate(30, 2248)" class="layer-Chars (1-shot)">
 <text x="0" y="28" class="label" id="Chars-1-shot">Chars (1-shot):</text>
 <g transform="translate(0, 56)">
 <g transform="translate(90, 28)" class="key trans keypos-0">
@@ -1934,8 +1950,8 @@ path.combo {
 </g>
 </g>
 </g>
-<g transform="translate(30, 2438)" class="layer-Mods (unreachable)">
-<text x="0" y="28" class="label" id="Mods-unreachable">Mods (unreachable):</text>
+<g transform="translate(30, 2472)" class="layer-Mods (1-shot)">
+<text x="0" y="28" class="label" id="Mods-1-shot">Mods (1-shot):</text>
 <g transform="translate(0, 89)">
 <g transform="translate(90, 28)" class="key keypos-0">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>

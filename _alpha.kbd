@@ -10,7 +10,7 @@
 ;; Resolved via kanata global namespace:
 ;;   needs var     : chord_timeout (defvar in config.kbd)
 ;;   needs aliases : al_nav_a al_nav_semicolon
-;;                   os_go os_nums os_media os_ff
+;;                   os_go os_nums os_media os_ff os_ch os_mods
 ;;   provides      : layer names L_ALPHA / L_PLAIN / L_CHARS
 
 (defalias
@@ -159,7 +159,7 @@
   ;;                   | | | | |    --     | | | | |
   ;;                   | |*| | |    --     | | |*| |
   ;;                       |*|*|    --     |*|*|
-  ;;(ch_bil ch_bml ch_hrl) ???             (ch_bir ch_bmr ch_hrr) ???
+  (ch_bil ch_bml ch_hrl) @os_mods          (ch_bir ch_bmr ch_hrr) @os_mods
 )
 
 ;; Chords: "g + h" switches to "L_PLAIN" (same layer with no modifiers - same combo to switch back)

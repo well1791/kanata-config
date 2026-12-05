@@ -677,7 +677,7 @@
     "type": "trans"
    }
   ],
-  "Mods (unreachable)": [
+  "Mods (1-shot)": [
    "",
    {
     "t": "Alt",
@@ -1203,6 +1203,40 @@
    ],
    "k": {
     "t": "Meh",
+    "h": "1-shot"
+   },
+   "l": [
+    "Alpha (base)"
+   ],
+   "a": "top",
+   "o": 2.1,
+   "s": 0.7
+  },
+  {
+   "p": [
+    24,
+    23,
+    12
+   ],
+   "k": {
+    "t": "MODS",
+    "h": "1-shot"
+   },
+   "l": [
+    "Alpha (base)"
+   ],
+   "a": "top",
+   "o": 2.7,
+   "s": 0.0
+  },
+  {
+   "p": [
+    27,
+    28,
+    19
+   ],
+   "k": {
+    "t": "MODS",
     "h": "1-shot"
    },
    "l": [
@@ -2196,7 +2230,7 @@
     "h": "1-shot"
    },
    "l": [
-    "Mods (unreachable)"
+    "Mods (1-shot)"
    ],
    "a": "top",
    "o": 0.3,
@@ -2212,7 +2246,7 @@
     "h": "1-shot"
    },
    "l": [
-    "Mods (unreachable)"
+    "Mods (1-shot)"
    ],
    "a": "top",
    "o": 0.3,
@@ -2228,7 +2262,7 @@
     "h": "1-shot"
    },
    "l": [
-    "Mods (unreachable)"
+    "Mods (1-shot)"
    ],
    "a": "top",
    "o": 0.3,
@@ -2244,7 +2278,7 @@
     "h": "1-shot"
    },
    "l": [
-    "Mods (unreachable)"
+    "Mods (1-shot)"
    ],
    "a": "top",
    "o": 0.3,
@@ -2260,7 +2294,7 @@
     "h": "1-shot"
    },
    "l": [
-    "Mods (unreachable)"
+    "Mods (1-shot)"
    ],
    "a": "mid",
    "s": 0.6
@@ -2275,7 +2309,7 @@
     "h": "1-shot"
    },
    "l": [
-    "Mods (unreachable)"
+    "Mods (1-shot)"
    ],
    "a": "mid",
    "s": -0.6
@@ -2290,7 +2324,7 @@
     "h": "1-shot"
    },
    "l": [
-    "Mods (unreachable)"
+    "Mods (1-shot)"
    ],
    "a": "mid",
    "s": -0.6
@@ -2305,7 +2339,7 @@
     "h": "1-shot"
    },
    "l": [
-    "Mods (unreachable)"
+    "Mods (1-shot)"
    ],
    "a": "mid",
    "s": -0.6
@@ -2321,7 +2355,7 @@
     "h": "1-shot"
    },
    "l": [
-    "Mods (unreachable)"
+    "Mods (1-shot)"
    ],
    "a": "top",
    "o": 0.3,
@@ -2338,7 +2372,7 @@
     "h": "1-shot"
    },
    "l": [
-    "Mods (unreachable)"
+    "Mods (1-shot)"
    ],
    "a": "top",
    "o": 0.3,
