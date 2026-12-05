@@ -13,7 +13,7 @@
   me_tm       volu
   me_tr       prev
   me_tp       brup
-  me_si       (cmd sh -c "systemctl --user restart kanata.service")
+  me_si       (cmd sh -c "systemctl --user restart kanata.service")  ;; restart_kanata chord
   me_hi       pp
   me_hm       voldwn
   me_hr       next
