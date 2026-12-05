@@ -9,7 +9,7 @@ notes are for anyone (human or agent) editing it.
 
 `config.kbd` is the single entry point. It defines the global config (`defcfg`), source
 layout (`defsrc`), shared `defvar`s and `defalias`es, then `(include _<module>.kbd)` for
-each of the six modules.
+each of the seven modules.
 
 ### The co-location rule (critical)
 
@@ -39,6 +39,7 @@ var, search all modules — it's a flat namespace with no imports.
 | `na_*` | navigation chord aliases | `na_up`, `na_lt` |
 | `ns_*` | numbers chord aliases | `ns_hi`, `ns_tm` |
 | `ff_*` | function-key chord aliases | `ff_hi`, `ff_tr` |
+| `mo_*` | modifiers chord aliases | `mo_hi`, `mo_tm` |
 
 Chord tokens encode **position**: `t`/`h`/`b` (top/home/bottom row) × `i`/`m`/`r`/`p`/`s`
 (index/middle/ring/pinky/extra) × `l`/`r` (left/right). e.g. `ch_hrl` = home-row-left
@@ -46,10 +47,14 @@ Chord tokens encode **position**: `t`/`h`/`b` (top/home/bottom row) × `i`/`m`/`
 
 ## Validation loop
 
-After any change:
+After any change (assumes the system wiring from the README's Install section: the
+`kanata_cmd_allowed` binary on PATH, the user in the `input`/`uinput` groups, and the
+user service installed):
 
-1. `kanata --cfg config.kbd --check` — parse + semantic check (catches undefined aliases,
-   duplicate chords, etc.).
+1. `kanata_cmd_allowed --cfg config.kbd --check` — parse + semantic check (catches undefined
+   aliases, duplicate chords, etc.). Use the `cmd`-enabled binary (`kanata_cmd_allowed`, same
+   `kanata-bin` package): the `_media.kbd` restart chord uses the `cmd` action, which plain
+   `kanata` rejects with "cmd is not enabled for this kanata executable".
 2. `systemctl --user restart kanata.service` — apply. (The `_media.kbd` `restart_kanata`
    alias does this from a chord.)
 3. Type-test the affected layer.
@@ -58,6 +63,6 @@ After any change:
 
 - `.kbd` files are **not templated** and contain **no secrets/PII**. Keep it that way.
 - Keep all files co-located (see co-location rule above).
-- One concern per module (alpha, nav, nums, ff, media, go). Add new keys to the relevant
+- One concern per module (alpha, nav, nums, ff, media, go, mods). Add new keys to the relevant
   module, or create a new `_*.kbd` module and `(include ...)` it from `config.kbd`.
 - Prefer extending existing chord groups over inventing new ones.

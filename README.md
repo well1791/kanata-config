@@ -49,10 +49,11 @@ Regeneration:
 | `L_FF` | Function keys F1–F12 via chords | one-shot chord |
 | `L_MEDIA` | Volume, brightness, playback; restart-kanata chord | one-shot chord |
 | `L_GO` | Browser/app tab & window shortcuts | one-shot chord |
+| `L_MODS` | Modifier combos: one-shot C-S, A-S, C-A, M-S, M-C, M-A, meh | one-shot chord |
 
 ## File structure
 
-`config.kbd` is the entry point — `defcfg`, `defsrc`, `defvar`, `defalias`, then six
+`config.kbd` is the entry point — `defcfg`, `defsrc`, `defvar`, `defalias`, then seven
 `(include ...)` statements pulling in the modules below. **All files must stay co-located**:
 kanata resolves includes relative to `config.kbd`.
 
@@ -65,6 +66,7 @@ kanata resolves includes relative to `config.kbd`.
 | `_ff.kbd` | Function-key layer (`L_FF`) |
 | `_media.kbd` | Media layer (`L_MEDIA`) + `restart_kanata` alias |
 | `_go.kbd` | App/browser shortcuts layer (`L_GO`) |
+| `_mods.kbd` | Modifiers layer (`L_MODS`) + `CH_MOD` modifier-combo chords |
 
 Each module's header documents its **needs** (vars/aliases it consumes) and **provides**
 (layer/alias names it defines) — see `AGENTS.md` for the contract.
@@ -72,16 +74,23 @@ Each module's header documents its **needs** (vars/aliases it consumes) and **pr
 ## Requirements
 
 - [kanata](https://github.com/jtroo/kanata) (the remapper binary) — see upstream install docs.
-- Linux: a systemd user service pointing at `~/.config/kanata/config.kbd` (the author's
+  The `cmd` action used by the restart chord requires the cmd-enabled build
+  (`kanata_cmd_allowed`, shipped in the same `kanata-bin` package).
+- Linux: membership in the `input` **and** `uinput` groups — kanata runs unprivileged, so
+  it needs `input` to *read* the real keyboards and `uinput` to *create* the virtual one.
+- A systemd user service pointing at `~/.config/kanata/config.kbd` (the author's
   service definition lives in their [dotfiles](https://github.com/well1791/dotfiles)).
 
 ## Install
 
+Five steps: get the config in place, match it to your hardware, grant device access,
+install the service unit, then enable and verify.
+
+### 1. Get the config in place
+
 **Manual:**
 ```sh
 git clone git@github.com:well1791/kanata-config.git ~/.config/kanata
-kanata --cfg ~/.config/kanata/config.kbd --check   # validate
-systemctl --user start kanata.service              # if you use the service
 ```
 
 **Via chezmoi** (how the author wires it) — add to `.chezmoiexternal.toml`:
@@ -92,12 +101,85 @@ systemctl --user start kanata.service              # if you use the service
     refreshPeriod = "168h"
 ```
 
+### 2. Match `defcfg` to your hardware
+
+`config.kbd` grabs **only the devices named in `linux-dev-names-include`** (the author's
+laptop internals); everything else — external keyboards included — passes through
+untouched. Check the names against your machine and adjust if they differ:
+
+```sh
+grep -E '^(N|H)' /proc/bus/input/devices   # name + "Handlers=... eventN" per device
+```
+
+### 3. Grant device access
+
+```sh
+sudo usermod -aG input,uinput $USER
+```
+
+Group membership only takes effect at the **next login** — the systemd user manager keeps
+the groups it was started with. To finish the wiring in the current session without
+logging out, bridge it with ACLs on the keyboard nodes found in step 2 (for the author's
+laptop: `event3`, `event4`, `event9`):
+
+```sh
+sudo setfacl -m u:$USER:rw /dev/input/event3 /dev/input/event4 /dev/input/event9
+```
+
+The ACLs are lost at reboot (udev recreates the nodes), but by then a fresh login has
+applied the groups — the bridge is only ever needed once.
+
+### 4. Install the service unit
+
+Save as `~/.config/systemd/user/kanata.service` (the author's copy lives in their
+[dotfiles](https://github.com/well1791/dotfiles)):
+
+```ini
+[Unit]
+Description=Kanata keyboard remapping daemon
+Documentation=https://github.com/jtroo/kanata
+StartLimitIntervalSec=30
+StartLimitBurst=5
+
+[Service]
+# kanata_cmd_allowed: the cmd-enabled build shipped in the kanata-bin package.
+# Required by (danger-enable-cmd yes) + the (cmd ...) restart chord in _media.kbd;
+# plain /usr/bin/kanata rejects this config.
+ExecStart=/usr/bin/kanata_cmd_allowed --cfg %h/.config/kanata/config.kbd
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
+```
+
+### 5. Validate, enable, verify
+
+```sh
+kanata_cmd_allowed --cfg ~/.config/kanata/config.kbd --check   # must say "config file is valid"
+systemctl --user daemon-reload
+systemctl --user enable --now kanata.service
+journalctl --user -u kanata.service -b                       # every grabbed device logs "... is included"
+```
+
+Then type-test. Emergency exit — raw keys, before kanata remaps them: `lctl+spc+esc`.
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| `failed to open keyboard device(s): No keyboard devices were found` | The user can't read `/dev/input/event*` — `id -nG` must show `input` (and `uinput`); apply step 3. |
+| Service runs but keys are untouched | Device names in `linux-dev-names-include` don't exist on this machine — apply step 2. |
+| `cmd is not enabled for this kanata executable` | Plain `kanata` was used to validate or in `ExecStart`; this config needs `kanata_cmd_allowed` (step 4). |
+| `Start request repeated too quickly` (start-limit-hit) | The unit crash-looped. Fix the underlying error, then `systemctl --user reset-failed kanata.service` and start again. |
+
 ## Uninstall
 
 **Manual:**
 ```sh
 systemctl --user disable --now kanata.service       # stop it, and stop it starting at login
 rm -rf ~/.config/kanata
+sudo gpasswd -d $USER input uinput                  # optional: drop device access
 ```
 
 If you installed the service unit from the author's [dotfiles](https://github.com/well1791/dotfiles),
@@ -110,12 +192,13 @@ your package manager (see upstream docs).
 
 ## Customizing
 
-Layers are built from chord groups (`defchords CH_AL`, `CH_NA`, `CH_NS`, `CH_FF`) and
+Layers are built from chord groups (`defchords CH_AL`, `CH_PL`, `CH_NA`, `CH_NS`,
+`CH_FF`, `CH_MOD`) and
 positional chord tokens (`ch_hrl` = home-row-left, etc.). See `AGENTS.md` for the naming
 conventions and module contract before editing. Validate after every change:
 
 ```sh
-kanata --cfg ~/.config/kanata/config.kbd --check
+kanata_cmd_allowed --cfg ~/.config/kanata/config.kbd --check
 ```
 
 ## See also
